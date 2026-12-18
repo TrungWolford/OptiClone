@@ -1,0 +1,37 @@
+name: Daily knowledge index
+
+on:
+  schedule:
+    - cron: "23 20 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-knowledge-index
+  cancel-in-progress: false
+
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build job image
+        run: docker build --tag knowledge-index .
+      - name: Run scraper and upload delta
+        env:
+          API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          VECTOR_STORE_ID: ${{ vars.OPENAI_VECTOR_STORE_ID }}
+        run: |
+          mkdir -p artifacts
+          docker run --rm -e API_KEY -e VECTOR_STORE_ID \
+            --volume "${PWD}/artifacts:/app/artifacts" knowledge-index
+      - name: Upload run summary
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: index-summary
+          path: artifacts/summary.json
+          if-no-files-found: ignore

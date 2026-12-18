@@ -1,0 +1,7 @@
+.env
+.venv/
+.tools/
+.zendesk-probe.json
+__pycache__/
+articles/
+artifacts/
