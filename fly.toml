@@ -1,0 +1,5 @@
+app = "cedar-index-7c91"
+primary_region = "sin"
+
+[build]
+  dockerfile = "Dockerfile"

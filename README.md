@@ -25,7 +25,11 @@ docker build -t knowledge-index .
 docker run --rm --env-file .env knowledge-index
 ```
 
-GitHub Actions is configured for 20:23 UTC daily and manual dispatch. Set the repository secret `OPENAI_API_KEY` and variable `OPENAI_VECTOR_STORE_ID`. Each completed run writes an `index-summary` artifact. [Workflow logs once deployed](https://github.com/TrungWolford/OptiClone/actions/workflows/daily-index.yml)
+One Fly Machine runs the full index on a `daily` schedule in Singapore and stops when Python exits. Fly Secrets supply the API key and vector store ID. Check the schedule with `fly machine status 2862707b5615e8 -a cedar-index-7c91 --json` and read the logs with `fly logs -a cedar-index-7c91`. GitHub Actions supports manual runs. [Fly Machine](https://fly.io/apps/cedar-index-7c91/machines/2862707b5615e8)
+
+The cloud demo on December 18, 2026 checked 31 articles, skipped all 31 and exited with code 0. [Run log](docs/fly-demo.log) · [Video of the log and schedule check](docs/fly-demo.webm)
+
+![Fly CLI output showing the demo run and its exit code](docs/fly-demo.png)
 
 ## Playground evidence
 

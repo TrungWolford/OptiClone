@@ -12,11 +12,11 @@
 3. Nếu đã có vector store dành riêng cho bài, lấy ID dạng `vs_...` trong cùng project và điền vào `VECTOR_STORE_ID`. Nếu chưa có, để trống và báo tôi có thể tạo qua API, hoặc chạy `python main.py --create-store` sau khi cài thư viện. Lệnh in ra ID để điền vào `.env`. [Mục Vector stores](https://platform.openai.com/storage/vector_stores)
 4. Báo lại qua chat rằng bạn **đã cấu hình `.env`** và tôi có thể chạy upload thật hay chưa. Giữ khóa trong `.env` hoặc GitHub Secrets. Bạn có thể chia sẻ ID vector store qua chat nếu cần.
 
-## 2. GitHub Actions
+## 2. Fly Scheduled Machine
 
-1. Repo hiện tại được trỏ tới `TrungWolford/OptiClone`. Xác nhận dùng repo đó và cho biết có thể push vào nhánh mặc định hay bạn muốn tự push. Nếu đổi repo, gửi URL và tên nhánh đích.
-2. Trong **Settings → Secrets and variables → Actions**, tạo secret `OPENAI_API_KEY` và variable `OPENAI_VECTOR_STORE_ID` với giá trị tương ứng từ bước 1. [Hướng dẫn GitHub Secrets](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets)
-3. Sau khi workflow lên nhánh mặc định, mở **Actions → Daily knowledge index → Run workflow** để chạy thử. Gửi URL của lần chạy hoặc báo tôi có quyền chạy và kiểm tra. Lịch tự động chạy hằng ngày lúc 03:23 giờ Việt Nam. [Trang workflow](https://github.com/TrungWolford/OptiClone/actions/workflows/daily-index.yml)
+1. Đăng nhập Fly bằng tài khoản có quyền với app `cedar-index-7c91`. App dùng Fly Secrets `API_KEY` và `VECTOR_STORE_ID`. [Fly Dashboard](https://fly.io/apps/cedar-index-7c91)
+2. Xem log bằng `fly logs -a cedar-index-7c91`. Kiểm tra trường `config.schedule` bằng `fly machine status 2862707b5615e8 -a cedar-index-7c91 --json`.
+3. Khi cần phát hành phiên bản mới, chạy `fly deploy --build-only --push --image-label v2 -a cedar-index-7c91`, sau đó `fly machine update 2862707b5615e8 --image registry.fly.io/cedar-index-7c91:v2 -a cedar-index-7c91`. Kiểm tra lại lịch trên cùng Machine.
 
 ## 3. OptiSigns Trial và ảnh Playground
 
