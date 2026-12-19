@@ -1,0 +1,12 @@
+{
+  "started_at": "2026-12-18T07:27:20.510816+00:00",
+  "scraped": 31,
+  "vector_store_id": "vs_6b24e05be4248191a25b63d0f59c82d9",
+  "status": "ok",
+  "added": 31,
+  "updated": 0,
+  "skipped": 0,
+  "embedded_files": 137,
+  "embedded_chunks": 137,
+  "finished_at": "2026-12-18T08:09:24.809243+00:00"
+}

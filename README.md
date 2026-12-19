@@ -18,6 +18,8 @@ Markdown is saved in `articles/` using Zendesk IDs. Links resolve against the or
 
 The store tracks SHA-256 hashes of normalized Markdown and chunk numbers. This lets fresh runners skip unchanged articles and resume partial uploads. Previous files remain indexed until their replacement is ready. Uploads have at most 3,500 UTF-8 bytes, repeat the title and URL, and split at line breaks or spaces where possible. OpenAI indexes each upload as one chunk with a 4,096-token limit and zero overlap. Each run logs `added`, `updated`, `skipped`, `embedded_files`, and `embedded_chunks`.
 
+The first API upload added **31 source articles**. Python split them into **137 Markdown files**, one chunk per file, and counted each new chunk after OpenAI reported the file as `completed`. The job printed `embedded_files=137` and `embedded_chunks=137` in its run summary. [Original upload summary](docs/initial-upload.json)
+
 ## Docker and daily job
 
 ```sh
