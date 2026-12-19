@@ -2,6 +2,8 @@
 
 OptiBot mini-clone for the OptiSigns take-home. A one-shot Python job converts public English Zendesk articles to Markdown and synchronizes them with an OpenAI Vector Store. The OpenAI Responses Playground uses File Search and [the required instructions](assistant_prompt.txt).
 
+![End-to-end pipeline from Zendesk articles to cited OptiBot answers through OpenAI File Search](docs/pipeline-e2e.png)
+
 ## Local run
 
 Use Python 3.13. Copy `.env.example` to `.env` and set `API_KEY`. Set `VECTOR_STORE_ID` to target an existing store explicitly. With only the key configured, the job reuses or creates the store named **OptiBot knowledge base**. Run `python main.py --create-store` to print its ID without scraping.
