@@ -1,7 +1,11 @@
 .env
+.env.*
+!.env.example
+!.env.sample
 .venv/
 .tools/
 .zendesk-probe.json
 __pycache__/
 articles/
 artifacts/
+/OptiSigns_-_Fullstack_Intern_Take-Home_Test.md

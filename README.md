@@ -29,8 +29,10 @@ One Fly Machine runs the full index on a `daily` schedule in Singapore and stops
 
 The cloud demo on December 18, 2026 checked 31 articles, skipped all 31 and exited with code 0. [Run log](docs/fly-demo.log) · [Video of the log and schedule check](docs/fly-demo.webm)
 
-![Fly CLI output showing the demo run and its exit code](docs/fly-demo.png)
+[Screenshot of the Fly run and daily schedule](docs/fly-demo.png)
 
 ## Playground evidence
 
-Ask **How do I add a YouTube video?** in the Responses Playground with the indexed store attached via File Search. The screenshot is pending project access. [Account and screenshot setup](SETUP_ACCESS.md) · [Expected source article](https://support.optisigns.com/hc/en-us/articles/360051014713-How-to-Use-YouTube-with-OptiSigns)
+The Playground answer to **How do I add a YouTube video?** cites the [OptiSigns YouTube guide](https://support.optisigns.com/hc/en-us/articles/360051014713-How-to-Use-YouTube-with-OptiSigns).
+
+[![Playground answer with File Search citations](docs/Playground-UI.jpg)](docs/Playground-UI.jpg)
